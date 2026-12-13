@@ -1,4 +1,4 @@
-# RAG Tutorial (starter)
+# Rag With Supabase (starter)
 
 The starter project for the RAG & vector databases video: a small React app with your documents on the left and a chat on the right.
 
