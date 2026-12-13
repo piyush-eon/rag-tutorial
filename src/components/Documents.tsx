@@ -10,7 +10,20 @@ export function Documents() {
   }
 
   useEffect(() => {
-    refresh()
+    let cancelled = false
+
+    async function loadDocuments() {
+      const nextDocs = await listDocuments()
+      if (!cancelled) {
+        setDocs(nextDocs)
+      }
+    }
+
+    void loadDocuments()
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   async function onFiles(e: ChangeEvent<HTMLInputElement>) {
